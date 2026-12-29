@@ -1,0 +1,9 @@
+syntax = "proto2";
+
+package ostorlab.agent.message.proto.v3.asset.domain_name.dns_record;
+
+message Message {
+  optional string name = 1;
+  optional string record = 2;
+  repeated string values = 3;
+}

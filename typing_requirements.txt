@@ -1,0 +1,23 @@
+mypy
+types-psutil
+types-click
+types-protobuf
+types-redis
+typing_extensions
+types-Flask-Cors
+types-graphene
+# Test libraries, so mypy can check tests/ai.
+pytest
+pytest-httpx==0.35.0
+cryptography
+
+pytest-mock
+sqlalchemy2-stubs==0.0.2a38
+types-docker
+types-jsonschema
+types-requests
+types-deprecated
+types-setuptools
+# Match the checked-in protobuf stub generator.
+grpcio-tools==1.78.0
+mypy-protobuf==5.1.0

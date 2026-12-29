@@ -1,0 +1,6 @@
+syntax = "proto2";
+
+package ostorlab.agent.message.proto.v3.report.event.scan.done;
+
+message Message {
+}

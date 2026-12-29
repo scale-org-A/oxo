@@ -1,0 +1,79 @@
+syntax = "proto2";
+
+package ostorlab.runtimes.proto;
+
+
+message Arg {
+  // Defines the arguments passed to the agent. All arg values are serialized to raw bytes and define a type that the
+  // must know how to handle.
+  optional string name = 1;
+  optional string type = 2;
+  optional bytes  value = 3;
+}
+
+message PortMapping {
+  // Defines container port mapping. All ports are mapping on 0.0.0.0.
+  optional uint32 source_port = 1;
+  optional uint32 destination_port = 2;
+}
+
+
+message SnapshotSettings {
+  // Storage of the snapshots of paused scans, given to every agent of the scan.
+  // Bucket name, the snapshot of a universe is stored at gs://<bucket>/<scan_id>.
+  optional string bucket = 1;
+  // JSON key of a service account allowed to read and write objects in the bucket.
+  optional bytes service_account = 2;
+}
+
+
+message AgentInstanceSettings {
+  // Proto definition of agent instance settings. This is use to serialize all the settings passed from the runtime to
+  // the agent.
+  // Agent Key in the form of agent/<org_name>/<agent_name>.
+  optional string key = 1;
+  // Bus settings to exchange message. These are specific to RabbitMQ.
+  optional string bus_url = 2;
+  optional string bus_exchange_topic = 3;
+  optional string bus_management_url = 4;
+  optional string bus_vhost = 5;
+  // Agents arguments to customize agent behavior.
+  repeated Arg args = 6;
+  // Docker deployment constraints.
+  repeated string constraints = 7;
+  // Filesystem mounts with host system.
+  repeated string mounts = 8;
+  // Restart policy, check docker service documentation of more information.
+  optional string restart_policy = 9;
+  // Memory limit.
+  optional uint64 mem_limit = 10;
+  // Mapping of port to be exposed externally.
+  repeated PortMapping open_ports = 11;
+  // Count of agent replicas.
+  optional uint32 replicas = 12;
+  // Host on which the healthcheck server listens on.
+  optional string healthcheck_host = 13;
+  // Port on which the healthcheck server listens on.
+  optional uint32 healthcheck_port = 14;
+  // Standard Redis URL used for distributed storage and distributed locking.
+  optional string redis_url = 15;
+  // Tracing collector URL supporting Open Telemetry. The URL are custom that pass the export type in the schema and
+  // the values in the body of the url.
+  optional string tracing_collector_url = 16;
+  // A list of kernel capabilities to add to the default set for the container.
+  repeated string caps = 17;
+  // Cyclic processing limit, to use to define depth of processing and avoid cyclic loops.
+  optional uint32 cyclic_processing_limit = 18;
+  // Depth processing limit, to use to set the depth of processing and avoid deep processing that never ends.
+  optional uint32 depth_processing_limit = 19;
+  // The list of accepted agents from which the agent should process messages.
+  repeated string accepted_agents = 20;
+  // In selectors used to override the default selectors used by the agent.
+  repeated string in_selectors = 21;
+  // Explicit service name for the agent instance. When set, used as the MQ queue name so that
+  // each named instance gets its own queue and receives a full copy of every published message
+  // (fan-out) rather than competing with sibling instances on a shared queue.
+  optional string service_name = 22;
+  // Snapshot storage of the scan, set on every agent when the runtime has one.
+  optional SnapshotSettings snapshot = 23;
+}

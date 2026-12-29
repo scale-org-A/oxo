@@ -1,0 +1,8 @@
+syntax = "proto2";
+
+package ostorlab.agent.message.proto.v3.report.status;
+
+message Message {
+    optional string key = 1;
+    optional string value = 2;
+}
